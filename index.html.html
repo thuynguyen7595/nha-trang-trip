@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nha Trang – Đà Nẵng – Hội An Trip Board</title>
+<style>
+:root{
+  --bg:#f7fbfb;--card:#fff;--ink:#1f2933;--muted:#667085;--teal:#1f6f78;--teal2:#e7f5f4;
+  --sand:#fff7e6;--pink:#ffe8ef;--green:#eefdf4;--border:#dce8e8;--red:#b42318;
+  --shadow:0 10px 24px rgba(31,111,120,.08);--radius:22px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#e9f8f7,#fff 42%);color:var(--ink)}
+header,main{max-width:1160px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,#1f6f78,#37aaa5);color:#fff;border-radius:30px;padding:26px;box-shadow:var(--shadow)}
+h1{margin:0 0 8px;font-size:31px;letter-spacing:-.5px}h2{margin:0 0 12px;font-size:22px}h3{margin:0 0 8px;font-size:17px}
+p{line-height:1.55}.muted{color:var(--muted)}.small{font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{background:rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;font-size:14px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button,.btn{border:0;border-radius:999px;padding:10px 14px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+button.secondary,.btn.secondary{background:#eef7f7;color:var(--teal);border:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.span3{grid-column:span 3}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.section-title{margin:30px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.subhead{margin:18px 0 10px;color:var(--teal);font-size:19px}
+.option{border:1px solid var(--border);border-radius:18px;padding:14px;background:#fff;margin-bottom:12px}
+.option.recommended{border-color:#7cc9c6;background:#f5ffff}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:var(--teal2);color:var(--teal);font-size:12px;font-weight:800;margin:2px 4px 6px 0}
+.badge.sand{background:var(--sand);color:#9a5b00}.badge.pink{background:var(--pink);color:#b91c55}.badge.green{background:var(--green);color:#166534}.badge.red{background:#fff0ee;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.editable[contenteditable="true"]{outline:2px dashed #8dd3d0;background:#f1fbfb;border-radius:10px;padding:2px 5px}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px;background:#fff}
+th,td{padding:11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#f1f7f7;color:#344054}tr:last-child td{border-bottom:0}
+.price{font-weight:800;color:var(--teal)}
+.totalBox{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f5ffff;border:1px solid #bde5e3;border-radius:18px;padding:14px;margin-top:12px}
+.timeline{display:grid;gap:12px}.day{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:14px;border:1px solid var(--border);border-radius:18px;background:#fff}.date{font-weight:800;color:var(--teal)}
+details{border:1px solid var(--border);border-radius:18px;padding:12px;background:#fff;margin-bottom:12px}summary{cursor:pointer;font-weight:800;color:var(--teal)}
+input[type=checkbox]{width:auto}.check{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.nav{position:sticky;top:0;z-index:5;background:rgba(247,251,251,.9);backdrop-filter:blur(10px);padding:10px 18px;border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1160px;margin:auto;display:flex;gap:8px;overflow:auto}.nav a{white-space:nowrap;color:var(--teal);text-decoration:none;background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:999px;font-weight:700;font-size:13px}
+@media(max-width:850px){.span3,.span4,.span6,.span8{grid-column:span 12}.day{grid-template-columns:1fr}h1{font-size:27px}.hero{border-radius:22px}}
+@media print{.no-print,.toolbar,.nav{display:none!important}body{background:#fff}.card,.hero{box-shadow:none}}
+
+
+.package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.package-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.package-card.recommended{border:2px solid #54b8b2;background:#f4ffff}
+.package-card.budget{border-color:#f1d08a;background:#fffdf6}
+.package-card.luxury{border-color:#f4a7bf;background:#fff8fb}
+@media(max-width:950px){.package-grid{grid-template-columns:1fr}}
+
+
+.decision-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.decision-tag{display:inline-block;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:800;background:#eef7f7;color:var(--teal);border:1px solid var(--border)}
+.decision-tag.warn{background:#fff7e6;color:#9a5b00}
+.decision-tag.soft{background:#fff0f5;color:#b91c55}
+.decision-tag.good{background:#eefdf4;color:#166534}
+.package-summary{background:#f8fbfb;border:1px solid var(--border);border-radius:16px;padding:12px;margin:10px 0}
+.package-summary p{margin:5px 0;font-size:14px}
+
+
+.quick-compare{margin:12px 0 18px}
+.quick-compare table td,.quick-compare table th{text-align:center}
+.bullet-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px;margin:10px 0}
+.bullet-box h4{margin:0 0 8px;color:var(--teal)}
+.bullet-box ul{margin:0;padding-left:18px}
+.bullet-box li{margin:6px 0;font-size:14px;line-height:1.45}
+.bullet-box.warn{background:#fffaf0}
+
+
+html{scroll-behavior:smooth}
+:target{scroll-margin-top:90px}
+tr:target td{background:#fff8d8!important;box-shadow:inset 4px 0 0 #f59e0b}
+.package-card a{color:var(--teal);font-weight:800;text-decoration:none;border-bottom:1px dotted var(--teal)}
+.package-card a:hover{text-decoration:underline}
+
+.cost-est{margin:10px 0 14px;padding:10px 14px;border-radius:14px;font-weight:700}
+.budget .cost-est{background:#fff7e6;color:#9a5b00}
+.recommended .cost-est{background:#eefdf4;color:#166534}
+.luxury .cost-est{background:#ffe8ef;color:#b91c55}
+.cost-est small{display:block;font-weight:500;opacity:.85}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<h1 class="editable">🌴 Nha Trang → Đà Nẵng → Hội An Decision Board</h1>
+<p class="editable">Bản so sánh gọn để chọn phương án chính trước: vé máy bay, khách sạn từng nơi, và cách đi Nha Trang → Đà Nẵng.</p>
+<div class="chips">
+<span class="chip editable">Nha Trang: 20/7–26/7</span>
+<span class="chip editable">Đà Nẵng: 26/7–30/7 hoặc 31/7</span>
+<span class="chip editable">Hội An: 1 đêm</span>
+<span class="chip editable">Bay về Hà Nội: 31/7 hoặc 1/8</span>
+</div>
+<div class="toolbar no-print">
+<button onclick="toggleEdit()">✏️ Edit / Lock</button>
+<button onclick="savePage()">💾 Save</button>
+<button class="secondary" onclick="clearSaved()">↺ Reset</button>
+<button class="secondary" onclick="window.print()">🖨️ PDF</button>
+</div>
+</div>
+</header>
+<div class="nav no-print">
+<div class="nav-inner"><a href="#suggested-plan">3 phương án</a>
+<a href="#flights">Vé máy bay</a><a href="#hotels">Khách sạn</a><a href="#intercity">Nha Trang → Đà Nẵng</a>
+</div>
+</div>
+<main><div class="section-title" id="suggested-plan">
+<h2>📅 Gợi ý 3 phương án</h2>
+</div><section class="package-grid">
+<div class="package-card budget">
+<div class="cost-est">💰 Ước tính tổng chi phí: <b>~22 triệu</b><small>≈ 7.3 triệu/người (3 người)</small></div><div class="bullet-box">
+<h4 class="editable">Package này khác gì?</h4>
+<ul><li class="editable">Rẻ nhất trong 3 gói, phù hợp nếu muốn giảm chi phí tối đa.</li><li class="editable">Bay đi <a href="#flight-han-cxr-vietravel-1720">Vietravel 17:20–19:15</a> khá ổn, không phải dậy sớm.</li><li class="editable">Bay về <a href="#flight-dad-han-vietravel-2305">Vietravel 23:05–00:35+1</a> rất muộn, về Hà Nội sau nửa đêm.</li><li class="editable">Khách sạn Nha Trang chọn <a href="#hotel-nt-anrizon">Anrizon</a>: rẻ nhất, gần Hòn Chồng nhưng không ăn sáng, không hồ bơi.</li><li class="editable">Nha Trang → Đà Nẵng có thể đi <a href="#move-nt-dn-limousine">limousine/giường nằm đêm</a> để tiết kiệm, nhưng nếu bay giữ giá 1,152,000/người thì bay đáng cân nhắc hơn.</li><li class="editable">Đà Nẵng chọn <a href="#hotel-dn-tgt">TGT Beach Hotel</a>: rẻ nhất nhóm Đà Nẵng, gần Mỹ Khê, ăn sáng tùy chọn.</li></ul>
+</div>
+</div>
+<div class="package-card recommended">
+<div class="cost-est">💰 Ước tính tổng chi phí: <b>~31 triệu</b><small>≈ 10.3 triệu/người (3 người)</small></div><div class="bullet-box">
+<h4 class="editable">Package này khác gì?</h4>
+<ul><li class="editable">Cân bằng nhất giữa chi phí, chất lượng khách sạn và độ thoải mái.</li><li class="editable">Bay đi <a href="#flight-han-cxr-vietravel-1720">Vietravel 17:20–19:15</a>: giờ chiều tối, không phải dậy sớm.</li><li class="editable">Bay về <a href="#flight-dad-han-bamboo-0740">Bamboo 07:40–09:05</a>: về Hà Nội buổi sáng, không bị về khuya.</li><li class="editable">Nha Trang chọn <a href="#hotel-nt-bellevue">Bellevue</a>: giá tốt, gần Hòn Chồng, review ổn nhưng không ăn sáng.</li><li class="editable">Đà Nẵng chọn <a href="#hotel-dn-fivitel">Fivitel</a>: review 9.0, có buffet sáng và hồ bơi, hợp gia đình hơn TGT.</li><li class="editable">Nha Trang → Đà Nẵng ưu tiên <a href="#move-nt-dn-flight">bay</a> vì hiện có giá khoảng 1,152,000/người, nhanh và đỡ mệt hơn xe/tàu.</li></ul>
+</div>
+</div>
+<div class="package-card luxury">
+<div class="cost-est">💰 Ước tính tổng chi phí: <b>~40 triệu</b><small>≈ 13.3 triệu/người (3 người)</small></div><div class="bullet-box">
+<h4 class="editable">Package này khác gì?</h4>
+<ul><li class="editable">Thoải mái nhất, ưu tiên khách sạn có ăn sáng, hồ bơi và gần biển.</li><li class="editable">Bay đi <a href="#flight-han-cxr-sun-1635">Sun Phu Quoc 16:35–18:25</a>: đến Nha Trang sớm hơn Vietravel.</li><li class="editable">Bay về chọn <a href="#flight-dad-han-sun-0745">Sun Phu Quoc 07:45–09:05</a> hoặc <a href="#flight-dad-han-bamboo-0740">Bamboo 07:40–09:05</a>, đều là giờ sáng dễ chịu.</li><li class="editable">Nha Trang chọn <a href="#hotel-nt-navada">Navada</a>: review 9.2, có buffet sáng, hồ bơi, gần biển.</li><li class="editable">Đà Nẵng chọn <a href="#hotel-dn-santa">Santa Luxury</a>: sát biển nhất, có buffet, afternoon tea và rooftop pool.</li><li class="editable">Hội An chọn <a href="#hotel-ha-tran-family">Boutique Tran Family Villas</a>: có ăn sáng, có hồ bơi, hợp nghỉ thong thả.</li></ul>
+</div>
+</div>
+</section>
+<div class="section-title" id="flights"><h2>✈️ Vé máy bay — chia theo từng chiều</h2><button class="secondary no-print" onclick="addRow('flightTable',6)">+ Thêm dòng vé</button></div>
+<section class="card">
+<h3>Chiều 1: Hà Nội → Nha Trang / Cam Ranh — ngày 20/7</h3>
+<table id="flightTable">
+<thead>
+<tr>
+<th>Xếp hạng</th>
+<th>Hãng</th>
+<th>Giờ bay</th>
+<th>Thời gian</th>
+<th>Giá/người</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr id="flight-han-cxr-vietravel-1720"><td class="editable">⭐ Rẻ nhất</td><td class="editable">Vietravel Airlines</td><td class="editable">17:20 – 19:15</td><td class="editable">1h55</td><td class="editable price">1,478,951</td><td class="editable">Best value, giờ bay chiều tối khá tiện</td></tr>
+<tr><td class="editable">⭐ Top flight</td><td class="editable">Vietnam Airlines</td><td class="editable">20:25 – 22:25</td><td class="editable">2h00</td><td class="editable price">1,611,149</td><td class="editable">Hãng full-service, nhưng đến Cam Ranh hơi muộn</td></tr>
+<tr id="flight-han-cxr-sun-1635"><td class="editable">⭐ Đến sớm hơn</td><td class="editable">Sun Phu Quoc Airways</td><td class="editable">16:35 – 18:25</td><td class="editable">1h50</td><td class="editable price">1,690,529</td><td class="editable">Đến sớm nhất trong top 3, giá cao hơn Vietravel</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Sun Phu Quoc Airways</td><td class="editable">10:00 – 11:50</td><td class="editable">1h50</td><td class="editable price">1,914,454</td><td class="editable">Bay sáng, giá cao hơn</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietravel Airlines</td><td class="editable">07:30 – 09:25</td><td class="editable">1h55</td><td class="editable price">1,967,773</td><td class="editable">Bay sáng, đến sớm nhưng giá cao hơn</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">16:30 – 18:30</td><td class="editable">2h00</td><td class="editable price">2,115,202</td><td class="editable">Giờ đẹp nhưng giá cao hơn top 3</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">15:20 – 17:20</td><td class="editable">2h00</td><td class="editable price">2,365,217</td><td class="editable">Giá cao</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Bamboo Airways</td><td class="editable">07:35 – 09:35</td><td class="editable">2h00</td><td class="editable price">2,568,968</td><td class="editable">Bay sáng, giá cao</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Bamboo Airways</td><td class="editable">12:55 – 14:55</td><td class="editable">2h00</td><td class="editable price">2,568,968</td><td class="editable">Giá cao</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">11:45 – 13:45</td><td class="editable">2h00</td><td class="editable price">2,619,256</td><td class="editable">Giá cao</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">13:25 – 15:25</td><td class="editable">2h00</td><td class="editable price">2,619,256</td><td class="editable">Giá cao</td></tr>
+</tbody>
+</table>
+<div class="totalBox">
+<div><b>Gợi ý nhanh chiều đi</b><br/><span class="small muted editable">Rẻ nhất: Vietravel Airlines 17:20–19:15 giá 1,478,951/người. Nếu muốn hãng full-service thì Vietnam Airlines 20:25–22:25 giá 1,611,149/người. Nếu muốn đến sớm hơn trong top 3 thì Sun Phu Quoc 16:35–18:25 giá 1,690,529/người.</span></div>
+<div class="editable price">Best price: 1,478,951</div>
+</div>
+<div class="actions">
+<a class="btn" href="https://www.google.com/travel/flights/search?tfs=CBwQAhoiEgoyMDI2LTA3LTIwOgJWSmoHCAESA0hBTnIHCAESA0NYUkABSAFwAYIBCwj___________8BmAEC&amp;tfu=EgoIABAAGAAgAigD" target="_blank">Xem tất cả chuyến bay trên Google Flights</a>
+</div>
+</section>
+<section class="card" style="margin-top:16px">
+<h3>Chiều 2: Đà Nẵng → Hà Nội — ngày 31/7 hoặc 1/8</h3>
+<table id="returnFlightTable">
+<thead>
+<tr>
+<th>Xếp hạng</th>
+<th>Hãng</th>
+<th>Giờ bay</th>
+<th>Thời gian</th>
+<th>Giá/người</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr id="flight-dad-han-vietravel-2305"><td class="editable">⭐ Rẻ nhất</td><td class="editable">Vietravel Airlines</td><td class="editable">23:05 – 00:35+1</td><td class="editable">1h30</td><td class="editable price">1,132,089</td><td class="editable">Rẻ nhất nhưng bay rất muộn, đến Hà Nội qua nửa đêm</td></tr>
+<tr id="flight-dad-han-sun-0745"><td class="editable">⭐ Sáng sớm giá tốt</td><td class="editable">Sun Phu Quoc Airways</td><td class="editable">07:45 – 09:05</td><td class="editable">1h20</td><td class="editable price">1,350,370</td><td class="editable">Giờ đẹp nếu muốn về sớm, giá tốt</td></tr>
+<tr id="flight-dad-han-bamboo-0740"><td class="editable">⭐ Top flight</td><td class="editable">Bamboo Airways</td><td class="editable">07:40 – 09:05</td><td class="editable">1h25</td><td class="editable price">1,435,816</td><td class="editable">Bay sáng, giờ đẹp</td></tr>
+<tr><td class="editable">⭐ Vietnam Airlines sớm</td><td class="editable">Vietnam Airlines</td><td class="editable">06:05 – 07:30</td><td class="editable">1h25</td><td class="editable price">1,670,433</td><td class="editable">Hãng full-service, nhưng phải ra sân bay rất sớm</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Bamboo Airways</td><td class="editable">22:15 – 23:40</td><td class="editable">1h25</td><td class="editable price">1,435,816</td><td class="editable">Bay tối, giá tốt</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Sun Phu Quoc Airways</td><td class="editable">22:25 – 23:45</td><td class="editable">1h20</td><td class="editable price">1,578,727</td><td class="editable">Bay tối, đến trước nửa đêm</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Sun Phu Quoc Airways</td><td class="editable">22:30 – 23:50</td><td class="editable">1h20</td><td class="editable price">1,578,727</td><td class="editable">Bay tối, đến trước nửa đêm</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">22:45 – 00:10+1</td><td class="editable">1h25</td><td class="editable price">1,646,553</td><td class="editable">Bay muộn, đến Hà Nội qua nửa đêm</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">07:00 – 08:25</td><td class="editable">1h25</td><td class="editable price">1,670,433</td><td class="editable">Bay sáng</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">07:50 – 09:15</td><td class="editable">1h25</td><td class="editable price">1,670,433</td><td class="editable">Bay sáng</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">21:10 – 22:35</td><td class="editable">1h25</td><td class="editable price">1,670,433</td><td class="editable">Bay tối, giờ khá tiện</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Vietnam Airlines</td><td class="editable">21:45 – 23:10</td><td class="editable">1h25</td><td class="editable price">1,670,433</td><td class="editable">Bay tối, giờ khá tiện</td></tr>
+<tr><td class="editable">Khác</td><td class="editable">Sun Phu Quoc Airways</td><td class="editable">21:20 – 22:40</td><td class="editable">1h20</td><td class="editable price">1,695,208</td><td class="editable">Bay tối</td></tr>
+</tbody>
+</table>
+<div class="totalBox">
+<div><b>Gợi ý nhanh chiều về</b><br/><span class="small muted editable">Rẻ nhất: Vietravel Airlines 23:05–00:35+1 giá 1,132,089/người nhưng rất muộn. Nếu muốn giờ dễ chịu hơn, Sun Phu Quoc 07:45–09:05 giá 1,350,370/người hoặc Bamboo 07:40–09:05 giá 1,435,816/người là dễ chọn hơn.</span></div>
+<div class="editable price">Best price: 1,132,089</div>
+</div>
+<div class="actions">
+<a class="btn" href="https://www.google.com/travel/flights/search?tfs=CBwQAhoiEgoyMDI2LTA3LTIwOgJWSmoHCAESA0RBRHIHCAESA0hBTkABSAFwAYIBCwj___________8BmAEC&amp;tfu=EgoIABAAGAAgAigD" target="_blank">Xem tất cả chuyến bay Đà Nẵng → Hà Nội</a>
+</div>
+<p><button class="secondary no-print" onclick="addRow('returnFlightTable',6)">+ Thêm dòng chiều về</button></p>
+</section>
+<div class="section-title" id="hotels"><h2>🏨 Khách sạn — chia rõ từng nơi</h2></div>
+<h2 class="subhead">A. Nha Trang — khu Hòn Chồng, 20/7–26/7</h2>
+<section class="card">
+<table id="ntHotelTable">
+<thead>
+<tr><th>Khách sạn</th><th>Khu vực</th><th>Số đêm</th><th>Giá/đêm</th><th>Tổng</th><th>⭐ Review</th><th>Ăn sáng</th><th>Hồ bơi</th><th>Đánh giá</th><th>Link</th></tr>
+</thead>
+<tbody><tr id="hotel-nt-anrizon"><td class="editable">🥇 Anrizon Hotel</td><td class="editable">Hòn Chồng (120m đến Hòn Chồng)</td><td class="editable">6</td><td class="editable price">725,547</td><td class="editable price">4,353,282</td><td class="editable">8.2</td><td class="editable">❌</td><td class="editable">❌</td><td class="editable">💰 Rẻ nhất</td><td class="editable"><a href="https://www.agoda.com/vi-vn/anrizon-hotel-nha-trang/hotel/nha-trang-vn.html" target="_blank">Agoda</a></td></tr><tr id="hotel-nt-bellevue"><td class="editable">🥈 Bellevue Hotel</td><td class="editable">Hòn Chồng (250m đến Hòn Chồng)</td><td class="editable">6</td><td class="editable price">810,000</td><td class="editable price">4,860,000</td><td class="editable">8.4</td><td class="editable">❌</td><td class="editable">❌</td><td class="editable">⭐ Best value</td><td class="editable"><a href="https://www.booking.com/hotel/vn/bellevue.en-gb.html" target="_blank">Booking</a></td></tr><tr><td class="editable">⭐ Kymodo Panorama</td><td class="editable">Lộc Thọ (đối diện biển, gần Quảng trường 2/4)</td><td class="editable">6</td><td class="editable price">831,926</td><td class="editable price">4,991,556</td><td class="editable">8.8</td><td class="editable">❌</td><td class="editable">✅</td><td class="editable">🌊 View biển đẹp</td><td class="editable"><a href="https://www.agoda.com/vi-vn/kymodo-apartment/hotel/nha-trang-vn.html" target="_blank">Agoda</a></td></tr><tr id="hotel-nt-navada"><td class="editable">🥉 Navada Beach Hotel</td><td class="editable">Phạm Văn Đồng (gần biển)</td><td class="editable">6</td><td class="editable price">1,365,662</td><td class="editable price">8,193,972</td><td class="editable">9.2</td><td class="editable">✅ Buffet</td><td class="editable">✅</td><td class="editable">🌊 Review cao nhất</td><td class="editable"><a href="https://www.booking.com/hotel/vn/navada-beach.vi.html" target="_blank">Booking</a></td></tr><tr><td class="editable">⭐ Muong Thanh Luxury Nha Trang Hotel</td><td class="editable">Trung tâm (300m đến biển)</td><td class="editable">6</td><td class="editable price">3,164,000</td><td class="editable price">18,984,003</td><td class="editable">7.7</td><td class="editable">✅ Buffet</td><td class="editable">✅</td><td class="editable">🏨 5★ Trung tâm</td><td class="editable"><a href="https://www.booking.com/hotel/vn/muong-thanh-nhatrang-centre.vi.html" target="_blank">Booking</a></td></tr></tbody>
+</table>
+<p><button class="secondary no-print" onclick="addRow('ntHotelTable',10)">+ Thêm khách sạn Nha Trang</button></p>
+<div class="actions">
+<a class="btn" href="https://www.google.com/maps/search/Hon+Chong+Nha+Trang+hotel" target="_blank">Maps Hòn Chồng</a>
+<a class="btn secondary" href="https://www.booking.com/searchresults.html?ss=Hon+Chong%2C+Nha+Trang" target="_blank">Booking</a>
+<a class="btn secondary" href="https://www.agoda.com/search?city=2679&amp;textToSearch=Hon%20Chong%20Nha%20Trang" target="_blank">Agoda</a>
+</div>
+</section>
+<h2 class="subhead">B. Đà Nẵng — gần biển, 26/7–30/7 hoặc 31/7</h2>
+<section class="card">
+<table id="dnHotelTable">
+<thead>
+<tr>
+<th>Khách sạn</th>
+<th>Khu vực</th>
+<th>Số đêm</th>
+<th>Giá/đêm</th>
+<th>Tổng</th>
+<th>⭐ Review</th>
+<th>Ăn sáng</th>
+<th>Hồ bơi</th>
+<th>Đánh giá</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hotel-dn-tgt">
+<td class="editable">🥇 TGT Beach Hotel</td>
+<td class="editable">Mỹ Khê (250m đến biển)</td>
+<td class="editable">5</td>
+<td class="editable price">1,155,600</td>
+<td class="editable price">5,778,000</td>
+<td class="editable">7.8</td>
+<td class="editable">❌ Tuỳ chọn +150k</td>
+<td class="editable">✅ Rooftop</td>
+<td class="editable">💰 Rẻ nhất</td>
+<td class="editable"><a href="https://www.booking.com/hotel/vn/tgt-beach-da-nang.en-gb.html" target="_blank">Booking</a></td>
+</tr>
+<tr>
+<td class="editable">🥈 Thi Boutique Villa</td>
+<td class="editable">Mỹ Khê (450m đến biển)</td>
+<td class="editable">5</td>
+<td class="editable price">1,727,930</td>
+<td class="editable price">8,639,650</td>
+<td class="editable">9.4</td>
+<td class="editable">✅ Buffet</td>
+<td class="editable">❌ Không thấy</td>
+<td class="editable">⭐ Review cao nhất</td>
+<td class="editable"><a href="https://www.booking.com/hotel/vn/thi-boutique-villa-da-nang.en-gb.html" target="_blank">Booking</a></td>
+</tr>
+<tr id="hotel-dn-fivitel">
+<td class="editable">⭐ Fivitel Da Nang</td>
+<td class="editable">Cầu Trần Thị Lý / Sông Hàn</td>
+<td class="editable">5</td>
+<td class="editable price">1,922,100</td>
+<td class="editable price">9,610,500</td>
+<td class="editable">9.0</td>
+<td class="editable">✅ Buffet</td>
+<td class="editable">✅</td>
+<td class="editable">⭐ Best value</td>
+<td class="editable"><a href="https://www.booking.com/hotel/vn/fivitel-da-nang.en-gb.html" target="_blank">Booking</a></td>
+</tr>
+<tr>
+<td class="editable">⭐ PĀMA Boutique Hotel &amp; Bistro</td>
+<td class="editable">Mỹ Khê (300m đến biển)</td>
+<td class="editable">5</td>
+<td class="editable price">2,029,851</td>
+<td class="editable price">10,149,253</td>
+<td class="editable">9.2</td>
+<td class="editable">✅ Buffet</td>
+<td class="editable">❌ Không thấy</td>
+<td class="editable">🌊 Boutique sát biển</td>
+<td class="editable"><a href="https://www.booking.com/hotel/vn/pama-boutique-amp-bistro.en-gb.html" target="_blank">Booking</a></td>
+</tr>
+<tr id="hotel-dn-santa">
+<td class="editable">⭐ Santa Luxury Hotel Da Nang</td>
+<td class="editable">Mỹ Khê (50m đến biển)</td>
+<td class="editable">5</td>
+<td class="editable price">2,664,900</td>
+<td class="editable price">13,324,500</td>
+<td class="editable">8.6</td>
+<td class="editable">✅ Buffet + Afternoon Tea</td>
+<td class="editable">✅ Rooftop</td>
+<td class="editable">🌊 Sát biển nhất</td>
+<td class="editable"><a href="https://www.booking.com/hotel/vn/santa-luxury.en-gb.html" target="_blank">Booking</a></td>
+</tr>
+</tbody>
+</table>
+<p><button class="secondary no-print" onclick="addRow('dnHotelTable',10)">+ Thêm khách sạn Đà Nẵng</button></p>
+</section>
+<h2 class="subhead">C. Hội An — ở 1 đêm</h2>
+<section class="card">
+<table id="haHotelTable">
+<thead>
+<tr>
+<th>Khách sạn</th>
+<th>Khu vực</th>
+<th>Số đêm</th>
+<th>Giá/đêm</th>
+<th>Tổng</th>
+<th>⭐ Review</th>
+<th>Ăn sáng</th>
+<th>Hồ bơi</th>
+<th>Đánh giá</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hotel-ha-villa-soleil">
+<td class="editable">⭐ Villa Soleil Hội An</td>
+<td class="editable">Sơn Phong (gần phố cổ)</td>
+<td class="editable">1</td>
+<td class="editable price">cập nhật</td>
+<td class="editable price">cập nhật</td>
+<td class="editable">8.9</td>
+<td class="editable">✅ Có ăn sáng</td>
+<td class="editable">✅</td>
+<td class="editable">⭐ Phù hợp gia đình nhỏ, phòng mới sạch</td>
+<td class="editable"><a href="https://www.agoda.com/vi-vn/sophie-villa-hoian/hotel/hoi-an-vn.html" target="_blank">Agoda</a></td>
+</tr>
+<tr id="hotel-ha-brother">
+<td class="editable">⭐ Brother Villa Hội An</td>
+<td class="editable">Cẩm Phô (110 Đào Duy Từ)</td>
+<td class="editable">1</td>
+<td class="editable price">cập nhật</td>
+<td class="editable price">cập nhật</td>
+<td class="editable">cập nhật</td>
+<td class="editable">✅ Có ăn sáng</td>
+<td class="editable">✅</td>
+<td class="editable">🏡 Có hồ bơi, chủ nhà được khen thân thiện</td>
+<td class="editable"><a href="https://www.agoda.com/vi-vn/brother-villa-hoi-an/hotel/hoi-an-vn.html" target="_blank">Agoda</a></td>
+</tr>
+<tr id="hotel-ha-tran-family">
+<td class="editable">⭐ Boutique Tran Family Villas</td>
+<td class="editable">Cẩm Phô (24 Lê Quý Đôn)</td>
+<td class="editable">1</td>
+<td class="editable price">cập nhật</td>
+<td class="editable price">cập nhật</td>
+<td class="editable">8.9</td>
+<td class="editable">✅ Có ăn sáng</td>
+<td class="editable">✅</td>
+<td class="editable">🏊 Hồ bơi nổi bật, giá trị tốt</td>
+<td class="editable"><a href="https://www.agoda.com/vi-vn/tran-family-villas-boutique-hotel_2/hotel/hoi-an-vn.html" target="_blank">Agoda</a></td>
+</tr>
+<tr id="hotel-ha-vi-khoa">
+<td class="editable">⭐ Hoi An Vi Khoa Villa</td>
+<td class="editable">Cẩm Phô (11 Đào Duy Từ)</td>
+<td class="editable">1</td>
+<td class="editable price">cập nhật</td>
+<td class="editable price">cập nhật</td>
+<td class="editable">9.1</td>
+<td class="editable">✅ Có ăn sáng</td>
+<td class="editable">Không thấy</td>
+<td class="editable">📍 Gần phố cổ, phòng sạch, chủ thân thiện</td>
+<td class="editable"><a href="https://www.agoda.com/vi-vn/hoi-an-vi-khoa-villa/hotel/hoi-an-vn.html" target="_blank">Agoda</a></td>
+</tr>
+</tbody>
+</table>
+<p><button class="secondary no-print" onclick="addRow('haHotelTable',10)">+ Thêm khách sạn Hội An</button></p>
+<div class="actions">
+<a class="btn" href="https://www.google.com/maps/search/hotel+near+Hoi+An+Ancient+Town" target="_blank">Maps phố cổ</a>
+<a class="btn secondary" href="https://www.booking.com/searchresults.html?ss=Hoi+An+Ancient+Town" target="_blank">Booking Hội An</a>
+<a class="btn secondary" href="https://www.agoda.com/search?city=16552&amp;textToSearch=Hoi%20An%20Ancient%20Town" target="_blank">Agoda</a>
+</div>
+</section>
+<div class="section-title" id="intercity">
+<h2>🚐 Nha Trang → Đà Nẵng — so sánh limousine / bay / tàu</h2>
+<button class="secondary no-print" onclick="addRow('intercityTable',10)">+ Thêm option di chuyển</button>
+</div>
+<section class="card">
+<table id="intercityTable">
+<thead>
+<tr>
+<th>Option</th>
+<th>Tuyến</th>
+<th>Thời gian đi</th>
+<th>Giờ phù hợp</th>
+<th>Giá/người</th>
+<th>Tổng cho 3 người</th>
+<th>Thoải mái</th>
+<th>Rủi ro</th>
+<th>Đánh giá</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr id="move-nt-dn-flight">
+<td class="editable">🥇 Bay</td>
+<td class="editable">Cam Ranh (CXR) → Đà Nẵng (DAD)</td>
+<td class="editable">~1h10 bay + thời gian ra/vào sân bay</td>
+<td class="editable">26/7, nếu muốn đỡ mệt nhất</td>
+<td class="editable price">1,152,000</td>
+<td class="editable price">3,456,000</td>
+<td class="editable">⭐⭐⭐⭐</td>
+<td class="editable">Cần cộng thêm taxi ra/vào sân bay, nhưng tổng thời gian vẫn nhẹ hơn xe/tàu</td>
+<td class="editable">Nhanh nhất và hiện giá tốt, nên ưu tiên nếu lịch bay phù hợp</td>
+<td class="editable"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTA3LTI2IiAKA0NYUhIKMjAyNi0wNy0yNhoDREFEKgJWTjIEMTk0MGoHCAESA0NYUnIHCAESA0RBREABSAFwAYIBCwj___________8BmAEC&amp;tfu=CmxDalJJYjNCb1lXeFBOazB6VFZWQldHOTNUbWRDUnkwdExTMHRMUzB0TFhSaWFHZ3hNVUZCUVVGQlIzQkRTbnBCUW1Vd1RGTkJFZ1pXVGpFNU5EQWFDd2lBcUVZUUFCb0RWazVFT0J4d25TST0SAggAIgA" target="_blank">Google Flights</a></td>
+</tr>
+<tr id="move-nt-dn-limousine">
+<td class="editable">🥈 Limousine / xe giường nằm</td>
+<td class="editable">Nha Trang → Đà Nẵng</td>
+<td class="editable">~10–12h, thường đi đêm</td>
+<td class="editable">Đi tối 26/7, đến sáng 27/7</td>
+<td class="editable price">~600,000–1,200,000</td>
+<td class="editable price">~1,800,000–3,600,000</td>
+<td class="editable">⭐⭐⭐</td>
+<td class="editable">Có thể mệt, phụ thuộc chất lượng xe và giấc ngủ</td>
+<td class="editable">Tiết kiệm nhất, nhưng cần cân nhắc nếu có người lớn tuổi</td>
+<td class="editable"><a href="https://vexere.com/vi-VN/ve-xe-limousine-tu-nha-trang-khanh-hoa-di-da-nang-2359t1151.html" target="_blank">Vexere</a></td>
+</tr>
+<tr id="move-nt-dn-train">
+<td class="editable">🥉 Tàu hỏa giường nằm</td>
+<td class="editable">Ga Nha Trang → Ga Đà Nẵng</td>
+<td class="editable">~9–11h</td>
+<td class="editable">Đi đêm hoặc sáng sớm</td>
+<td class="editable price">~951,000</td>
+<td class="editable price">~2,853,000</td>
+<td class="editable">⭐⭐⭐</td>
+<td class="editable">Lâu hơn bay, cần chọn giường nằm mềm để đỡ mệt</td>
+<td class="editable">Rẻ hơn bay một chút nhưng mất nhiều thời gian hơn</td>
+<td class="editable"><a href="https://dsvn.vn/#/timkiem/ketqua" target="_blank">Đường sắt VN</a></td>
+</tr>
+</tbody>
+</table>
+<div class="totalBox">
+<div>
+<b>Gợi ý nhanh</b><br/>
+<span class="small muted editable">Hiện bay Cam Ranh → Đà Nẵng khoảng 1,152,000/người nên là phương án ưu tiên: nhanh, đỡ mệt, tổng 3 người khoảng 3,456,000. Tàu giường nằm khoảng 951,000/người, rẻ hơn một chút nhưng mất 9–11h. Limousine vẫn là lựa chọn tiết kiệm nếu muốn đi đêm, nhưng có thể mệt hơn.</span>
+</div>
+<div class="editable price">Best option: Bay 1,152,000/người</div>
+</div>
+</section>
+</main>
+<script>
+let editing=false; const key="nt_dn_ha_trip_board_v3";
+function toggleEdit(){editing=!editing;document.querySelectorAll(".editable").forEach(el=>el.contentEditable=editing?"true":"false")}
+function savePage(){document.querySelectorAll(".editable").forEach(el=>el.contentEditable="false");editing=false;localStorage.setItem(key,document.querySelector("main").innerHTML);alert("Đã lưu trên trình duyệt này.")}
+function clearSaved(){if(confirm("Xóa bản lưu và quay lại bản gốc?")){localStorage.removeItem(key);location.reload()}}
+function addRow(tableId, cols){const tr=document.createElement("tr");let s="";for(let i=0;i<cols;i++){s+=`<td class="editable">${i===0?"Mục mới":""}</td>`}tr.innerHTML=s;document.querySelector(`#${tableId} tbody`).appendChild(tr);if(editing)tr.querySelectorAll(".editable").forEach(el=>el.contentEditable="true")}
+window.addEventListener("load",()=>{const saved=localStorage.getItem(key);if(saved)document.querySelector("main").innerHTML=saved})
+</script>
+</body>
+</html>
